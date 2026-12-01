@@ -4,14 +4,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <style>
   @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-  :root{--m1:#7b2cff;--m2:#c13cff;--m3:#ff4fd8;--cy:#38e8ff;--na:#ff8a1f}
+  :root{/* paleta de marca: #17122b · #3a2781 · #4a267f · #85207b (+ variantes luminosas para el neón) y naranja del logo */
+  --b0:#17122b;--b1:#3a2781;--b2:#4a267f;--b3:#85207b;--m1:#6a3fd6;--m2:#b13aa6;--m3:#d455c4;--cy:#9b8cff;--na:#f08a24}
   html,body{margin:0;background:#000}
   #ov{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#fff;
-      background:radial-gradient(ellipse 70% 60% at 30% 40%,#3a0f7a 0%,#1d0846 45%,#0b0322 100%)}
+      background:radial-gradient(ellipse 70% 60% at 30% 40%,var(--b2) 0%,var(--b1) 30%,var(--b0) 75%,#0c0918 100%)}
   .abs{position:absolute}
   /* piso de rejilla en perspectiva que avanza */
   #grid{left:-50%;width:200%;bottom:-120px;height:520px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;
-        background-image:linear-gradient(rgba(193,60,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(193,60,255,.55) 2px,transparent 2px);
+        background-image:linear-gradient(rgba(133,32,123,.6) 2px,transparent 2px),linear-gradient(90deg,rgba(133,32,123,.6) 2px,transparent 2px);
         background-size:80px 80px;animation:avanza 2.4s linear infinite;mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
   @keyframes avanza{to{background-position:0 80px}}
   /* lluvia binaria tenue */
@@ -35,7 +36,7 @@
   @keyframes escanea{from{top:-120px}to{top:100%}}
   .tag{right:70px;top:94px;font-size:28px;letter-spacing:.06em;color:#d9c8ff}
   .tag b{color:#fff}
-  #logo{left:96px;top:58px;font:800 92px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 0 18px rgba(255,138,31,.35))}
+  #logo{left:70px;top:62px;width:340px;filter:drop-shadow(0 0 18px rgba(240,138,36,.3))}
   #logo .o{color:var(--na)}
   .nombre{white-space:nowrap;font:800 24px/1.1 Inter,system-ui,sans-serif;letter-spacing:.02em}
   .cargo{white-space:nowrap;font:500 20px/1.2 Inter,system-ui,sans-serif;color:var(--na);margin-top:6px}
@@ -55,7 +56,7 @@
   <div id="lluvia"></div>
   <div id="pts"></div>
 
-  <div id="logo" class="abs"><span class="o">i</span>p<span class="o">a</span>rtner</div>
+  <img id="logo" class="abs" src="assets/logo-ipartner.png" alt="ipartner"/>
   <div class="tag abs">Primeros en usar <b>Inteligencia Artificial</b> para RRHH</div>
 
   <!-- pantalla compartida -->
@@ -71,11 +72,11 @@
   <div class="marco lento abs" style="left:1500px;top:200px;width:390px;height:352px">
     <div class="in"><img src="assets/mock-camara.png" alt=""/></div>
   </div>
-  <div class="abs" style="left:1512px;top:212px;padding:4px 12px;border-radius:8px;background:rgba(255,40,80,.9);font:700 18px/1 Inter;letter-spacing:.1em;animation:pulso 1.2s infinite">● EN VIVO</div>
+  <div class="abs" style="left:1512px;top:212px;padding:4px 12px;border-radius:8px;background:var(--b3);font:700 18px/1 Inter;letter-spacing:.1em;animation:pulso 1.2s infinite">● EN VIVO</div>
 
   <!-- presentadora -->
   <div class="ondas abs" style="left:1512px;top:626px;width:116px;height:116px"></div>
-  <div class="anillo abs" style="left:1512px;top:626px;width:106px;height:106px"><img src="assets/foto-ref.png" alt=""/></div>
+  <div class="anillo abs" style="left:1512px;top:626px;width:106px;height:106px"><img src="assets/pierina.png" alt=""/></div>
   <div class="abs" style="left:1636px;top:652px">
     <div class="nombre">PIERINA CEFARATTI</div>
     <div class="cargo">Team Leader Onboarding</div>

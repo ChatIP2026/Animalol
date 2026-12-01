@@ -14,6 +14,10 @@
   @keyframes respira{from{transform:translate(-50%,66%) scale(1)}to{transform:translate(-50%,60%) scale(1.06)}}
   @keyframes deriva{from{transform:translate(-58%,68%)}to{transform:translate(-42%,64%)}}
   /* motas de luz que suben despacio */
+  .mc{position:absolute;left:var(--x);top:var(--y);width:1100px;height:900px;margin:-450px 0 0 -550px;border-radius:50%;
+       background:radial-gradient(closest-side,var(--c),transparent);opacity:.85;animation:vaga var(--d) ease-in-out infinite alternate,tono 12s ease-in-out infinite alternate}
+  @keyframes vaga{0%{transform:translate(0,0) scale(1)}50%{transform:translate(260px,-160px) scale(1.25)}100%{transform:translate(-220px,140px) scale(.9)}}
+  @keyframes tono{to{filter:hue-rotate(28deg)}}
   .mota{bottom:-10px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:sube linear infinite}
   @keyframes sube{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-520px);opacity:0}}
   /* marcos: línea fina con un destello que recorre el borde */
@@ -34,13 +38,17 @@
   .qr img{display:block;width:100%;height:100%;border-radius:8px}
   .tel{font:600 36px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
   .mini{font:400 15px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.6);margin-bottom:10px}
-  #pie{left:0;right:0;bottom:30px;text-align:center;font:500 24px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;color:#17122b}
+  #pie{left:0;right:0;bottom:30px;text-align:center;font:500 24px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;color:rgba(255,255,255,.55)}
 </style></head><body>
 <div id="ov">
-  <div id="l1" class="luz abs"></div>
-  <div id="l2" class="luz abs"></div>
-  <div id="motas"></div>
-
+  <!-- fondo vivo: manchas de color de la paleta que se mueven y alternan + ondas lineales en las esquinas -->
+  <div id="manchas" class="abs" style="inset:-200px;filter:blur(90px)">
+    <div class="mc" style="--c:#3a2781;--x:10%;--y:85%;--d:17s"></div>
+    <div class="mc" style="--c:#6a3fd6;--x:80%;--y:10%;--d:21s"></div>
+    <div class="mc" style="--c:#85207b;--x:85%;--y:90%;--d:19s"></div>
+    <div class="mc" style="--c:#4a267f;--x:20%;--y:15%;--d:23s"></div>
+  </div>
+  <canvas id="ondas" class="abs" width="1920" height="1080" style="left:0;top:0"></canvas>
   <img id="logo" class="abs" src="assets/logo-ipartner.png" alt="ipartner"/>
   <div class="tag abs">Primeros en usar <b>Inteligencia Artificial</b> para RRHH</div>
 
@@ -52,12 +60,25 @@
   <div id="pie" class="abs">THE FIRST AI FOR HR</div>
 </div>
 <script>
-  let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const m = document.getElementById("motas");
-  for (let i = 0; i < 26; i++) {
-    const d = document.createElement("div"); d.className = "mota abs";
-    Object.assign(d.style, { left: (r() * 1920) + "px", animationDuration: (7 + r() * 8) + "s", animationDelay: (-r() * 15) + "s" });
-    m.appendChild(d);
+  // ondas lineales (como topografía) en dos esquinas, que se deforman sin parar
+  const cv = document.getElementById("ondas"), cx = cv.getContext("2d");
+  function ondas(t) {
+    cx.clearRect(0, 0, 1920, 1080);
+    [[1920, 0, 1], [0, 1080, -1]].forEach(([ox, oy, sg], q) => {
+      for (let i = 0; i < 34; i++) {
+        const R = 90 + i * 22;
+        cx.beginPath();
+        for (let a = 0; a <= 1; a += .01) {
+          const ang = (sg > 0 ? Math.PI / 2 + a * Math.PI / 2 : -Math.PI / 2 + a * Math.PI / 2) + (sg > 0 ? 0 : 0);
+          const w = Math.sin(a * 9 + t * .8 + i * .35 + q) * 26 + Math.sin(a * 4 - t * .5 + i * .2) * 18;
+          const rr = R + w, x = ox + Math.cos(ang) * rr * (sg > 0 ? 1 : 1), y = oy + Math.sin(ang) * rr;
+          a ? cx.lineTo(x, y) : cx.moveTo(x, y);
+        }
+        const k = i / 34, h = 268 + 40 * (.5 + .5 * Math.sin(t * .4 + k * 4));
+        cx.strokeStyle = `hsla(${h},85%,${58 - k * 18}%,${(.55 * (1 - k)).toFixed(3)})`; cx.lineWidth = 6 - k * 3; cx.stroke();
+      }
+    });
   }
+  (function cuadro(n) { ondas(n / 1000); requestAnimationFrame(cuadro); })(0);
 </script>
 </body></html>

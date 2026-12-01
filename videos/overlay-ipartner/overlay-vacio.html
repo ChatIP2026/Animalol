@@ -48,7 +48,6 @@
     <div class="mc" style="--c:#85207b;--x:85%;--y:90%;--d:19s"></div>
     <div class="mc" style="--c:#4a267f;--x:20%;--y:15%;--d:23s"></div>
   </div>
-  <canvas id="ondas" class="abs" width="1920" height="1080" style="left:0;top:0"></canvas>
   <img id="logo" class="abs" src="assets/logo-ipartner.png" alt="ipartner"/>
   <div class="tag abs">Primeros en usar <b>Inteligencia Artificial</b> para RRHH</div>
 
@@ -60,25 +59,5 @@
   <div id="pie" class="abs">THE FIRST AI FOR HR</div>
 </div>
 <script>
-  // ondas lineales (como topografía) en dos esquinas, que se deforman sin parar
-  const cv = document.getElementById("ondas"), cx = cv.getContext("2d");
-  function ondas(t) {
-    cx.clearRect(0, 0, 1920, 1080);
-    [[1920, 0, 1], [0, 1080, -1]].forEach(([ox, oy, sg], q) => {
-      for (let i = 0; i < 34; i++) {
-        const R = 90 + i * 22;
-        cx.beginPath();
-        for (let a = 0; a <= 1; a += .01) {
-          const ang = (sg > 0 ? Math.PI / 2 + a * Math.PI / 2 : -Math.PI / 2 + a * Math.PI / 2) + (sg > 0 ? 0 : 0);
-          const w = Math.sin(a * 9 + t * .8 + i * .35 + q) * 26 + Math.sin(a * 4 - t * .5 + i * .2) * 18;
-          const rr = R + w, x = ox + Math.cos(ang) * rr * (sg > 0 ? 1 : 1), y = oy + Math.sin(ang) * rr;
-          a ? cx.lineTo(x, y) : cx.moveTo(x, y);
-        }
-        const k = i / 34, h = 268 + 40 * (.5 + .5 * Math.sin(t * .4 + k * 4));
-        cx.strokeStyle = `hsla(${h},85%,${58 - k * 18}%,${(.55 * (1 - k)).toFixed(3)})`; cx.lineWidth = 6 - k * 3; cx.stroke();
-      }
-    });
-  }
-  (function cuadro(n) { ondas(n / 1000); requestAnimationFrame(cuadro); })(0);
 </script>
 </body></html>

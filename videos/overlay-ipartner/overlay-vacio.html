@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"/>
+<title>Overlay iPartner</title>
+<style>
+  @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  :root{--lila:#a98bff;--vio:#6a3fd6;--na:#f08a24}
+  html,body{margin:0;background:#000}
+  #ov{position:relative;width:1920px;height:1080px;overflow:hidden;background:#030206;color:#fff;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+  .abs{position:absolute}
+  /* horizonte de luz: negro arriba, violeta que sube desde abajo y respira */
+  .luz{left:50%;bottom:0;border-radius:50%;transform:translate(-50%,62%)}
+  #l1{width:3400px;height:1500px;background:radial-gradient(closest-side,#f3e9ff 0%,#b99cff 14%,#7a4df0 34%,#3a2781 58%,rgba(23,18,43,.6) 80%,transparent 100%);animation:respira 9s ease-in-out infinite alternate}
+  #l2{width:2400px;height:1000px;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(185,156,255,.5) 40%,transparent 80%);filter:blur(30px);animation:deriva 13s ease-in-out infinite alternate}
+  @keyframes respira{from{transform:translate(-50%,66%) scale(1)}to{transform:translate(-50%,60%) scale(1.06)}}
+  @keyframes deriva{from{transform:translate(-58%,68%)}to{transform:translate(-42%,64%)}}
+  /* motas de luz que suben despacio */
+  .mota{bottom:-10px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:sube linear infinite}
+  @keyframes sube{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-520px);opacity:0}}
+  /* marcos: línea fina con un destello que recorre el borde */
+  .marco{border-radius:16px;padding:1.5px;background:conic-gradient(from var(--a),rgba(255,255,255,.14) 0 70%,var(--lila) 82%,#fff 86%,rgba(255,255,255,.14) 94%);animation:gira 7s linear infinite}
+  .marco.b{animation-duration:9s;animation-direction:reverse}
+  @keyframes gira{to{--a:360deg}}
+  .marco>.in{width:100%;height:100%;border-radius:15px;overflow:hidden;background:#030206}
+  .marco>.in img{width:100%;height:100%;object-fit:cover;display:block}
+  #logo{left:64px;top:60px;width:300px}
+  .tag{right:64px;top:92px;font:400 24px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.62)}
+  .tag b{font-weight:600;color:#fff}
+  .foto{border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a),rgba(255,255,255,.2) 0 60%,var(--lila),#fff,rgba(255,255,255,.2));animation:gira 5s linear infinite}
+  .foto img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#17122b}
+  .nombre{font:600 25px/1.1 Inter,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap}
+  .cargo{font:400 19px/1.2 Inter,system-ui,sans-serif;color:var(--na);margin-top:8px;white-space:nowrap}
+  .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+  .qr{border-radius:12px;padding:5px;background:#fff}
+  .qr img{display:block;width:100%;height:100%;border-radius:8px}
+  .tel{font:600 36px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
+  .mini{font:400 15px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.6);margin-bottom:10px}
+  #pie{left:0;right:0;bottom:30px;text-align:center;font:500 24px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;color:#17122b}
+</style></head><body>
+<div id="ov">
+  <div id="l1" class="luz abs"></div>
+  <div id="l2" class="luz abs"></div>
+  <div id="motas"></div>
+
+  <img id="logo" class="abs" src="assets/logo-ipartner.png" alt="ipartner"/>
+  <div class="tag abs">Primeros en usar <b>Inteligencia Artificial</b> para RRHH</div>
+
+  <!-- pantalla compartida -->
+  <div class="marco abs" style="left:40px;top:196px;width:1430px;height:770px"><div class="in"></div></div>
+  <!-- cámara -->
+  <div class="marco b abs" style="left:1500px;top:196px;width:380px;height:340px"><div class="in"></div></div>
+
+  <!-- presentadora -->
+  <div class="foto abs" style="left:1500px;top:586px;width:96px;height:96px"><img src="assets/pierina.png" alt=""/></div>
+  <div class="abs" style="left:1618px;top:606px">
+    <div class="nombre">PIERINA CEFARATTI</div>
+    <div class="cargo">Team Leader Onboarding</div>
+  </div>
+  <div class="sep abs" style="left:1500px;top:722px;width:380px"></div>
+  <!-- contacto -->
+  <div class="qr abs" style="left:1500px;top:762px;width:104px;height:104px"><img src="assets/qr-ref.png" alt=""/></div>
+  <div class="abs" style="left:1628px;top:782px"><div class="mini">CONTÁCTANOS</div><div class="tel">923 545 629</div></div>
+
+  <div id="pie" class="abs">THE FIRST AI FOR HR</div>
+</div>
+<script>
+  let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const m = document.getElementById("motas");
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement("div"); d.className = "mota abs";
+    Object.assign(d.style, { left: (r() * 1920) + "px", animationDuration: (7 + r() * 8) + "s", animationDelay: (-r() * 15) + "s" });
+    m.appendChild(d);
+  }
+</script>
+</body></html>

@@ -50,10 +50,9 @@
   .barra{display:flex;align-items:center;gap:14px;padding:0 16px;box-sizing:border-box}
   .vista{position:absolute;inset:0;display:flex;align-items:center;padding:0 26px;box-sizing:border-box}
   .v1{flex-direction:column;align-items:flex-start;justify-content:center}
-  .v1 .nom{font:600 30px/1.1 Inter,system-ui,sans-serif}
-  .v1 .rol{margin-top:10px;font:400 19px/1.2 Inter,system-ui,sans-serif;color:#f08a24}
+  .v1 .nom{font:600 28px/1.1 Inter,system-ui,sans-serif}
+  .v1 .rol{margin-top:8px;font:400 19px/1.2 Inter,system-ui,sans-serif;color:#f08a24}
   .v2{justify-content:space-between}
-  #ov[data-vista="1"] .v2,#ov[data-vista="2"] .v1{display:none}
   .barra .av{flex:none;width:84px;height:84px;border-radius:50%;padding:2px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(169,139,255,.85))}
   .barra .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
   .barra .et{font:400 12px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
@@ -61,7 +60,7 @@
   .barra .qr{flex:none;width:108px;height:108px;padding:7px;box-sizing:border-box;border-radius:14px;background:#fff;box-shadow:0 8px 30px -8px rgba(106,63,214,.7)}
   .barra .qr img{display:block;width:100%;height:100%}
 </style></head><body>
-<div id="ov" data-vista="1">
+<div id="ov">
   <!-- fondo vivo: manchas de color de la paleta que se mueven y alternan + ondas lineales en las esquinas -->
   <div id="manchas" class="abs" style="inset:-200px;filter:blur(90px)">
     <div class="mc" style="--c:#3a2781;--x:10%;--y:85%;--d:12s"></div>
@@ -76,9 +75,11 @@
   <!-- cámara -->
   <div class="marco b abs" style="left:1500px;top:196px;width:380px;height:340px"><div class="in"></div></div>
 
-  <!-- barra bajo la cámara: alterna entre dos vistas (1: nombre y puesto · 2: número y QR) -->
-  <div class="marco abs" style="left:1500px;top:560px;width:380px;height:160px;animation-duration:12s"><div class="in barra">
+  <!-- dos rectángulos bajo la cámara: 1) nombre y puesto · 2) número y QR -->
+  <div class="marco abs" style="left:1500px;top:560px;width:380px;height:116px;animation-duration:12s"><div class="in barra">
     <div class="vista v1"><div class="nom">Pierina Cefaratti</div><div class="rol">Team Leader Onboarding</div></div>
+  </div></div>
+  <div class="marco abs" style="left:1500px;top:700px;width:380px;height:160px;animation-duration:6s;animation-direction:reverse"><div class="in barra">
     <div class="vista v2"><div class="txt"><div class="et">Contáctame</div><div class="tel">923 545 629</div></div><div class="qr"><img src="assets/qr-pierina.svg" alt="QR"/></div></div>
   </div></div>
   <div id="pie" class="abs">THE FIRST AI FOR HR</div>

@@ -45,6 +45,14 @@
   .tel{font:600 36px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
   .mini{font:400 15px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.6);margin-bottom:10px}
   #pie{left:40px;width:1430px;bottom:30px;text-align:center;font:500 24px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;color:rgba(255,255,255,.55)}
+  .ficha{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .av{width:132px;height:132px;border-radius:50%;padding:2px;background:linear-gradient(160deg,rgba(255,255,255,.25),rgba(169,139,255,.8));box-shadow:0 10px 40px -8px rgba(106,63,214,.6)}
+  .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#17122b}
+  .nom{margin-top:22px;font:600 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:.01em}
+  .rol{margin-top:8px;font:400 19px/1.2 Inter,system-ui,sans-serif;color:#f08a24;letter-spacing:.02em}
+  .lin{width:56px;height:1px;margin:26px 0 22px;background:rgba(255,255,255,.22)}
+  .dato{font:600 26px/1 Inter,system-ui,sans-serif;letter-spacing:.04em}
+  .dato span{display:block;margin-bottom:8px;font:400 13px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 </style></head><body>
 <div id="ov">
   <!-- fondo vivo: manchas de color de la paleta que se mueven y alternan + ondas lineales en las esquinas -->
@@ -61,6 +69,14 @@
   <!-- cámara -->
   <div class="marco b abs" style="left:1500px;top:196px;width:380px;height:340px"><div class="in"></div></div>
 
+  <!-- ficha de la presentadora: misma tarjeta que los recuadros, alineada abajo con el recuadro grande -->
+  <div class="marco abs" style="left:1500px;top:566px;width:380px;height:400px;animation-duration:12s"><div class="in ficha">
+    <div class="av"><img src="assets/pierina.png" alt=""/></div>
+    <div class="nom">Pierina Cefaratti</div>
+    <div class="rol">Team Leader Onboarding</div>
+    <div class="lin"></div>
+    <div class="dato"><span>WhatsApp</span>923 545 629</div>
+  </div></div>
   <div id="pie" class="abs">THE FIRST AI FOR HR</div>
 </div>
 <script>

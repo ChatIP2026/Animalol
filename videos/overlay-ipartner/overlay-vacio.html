@@ -65,6 +65,12 @@
   .barra .tel{margin-top:9px;font:600 19px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
   .barra .qr{flex:none;width:108px;height:108px;padding:7px;box-sizing:border-box;border-radius:14px;background:#fff;box-shadow:0 8px 30px -8px rgba(106,63,214,.7)}
   .barra .qr img{display:block;width:100%;height:100%}
+  /* tarjetas: borde fino quieto, sin brillo giratorio */
+  .marco.quieta{animation:none;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(169,139,255,.35))}
+  .marco.quieta::before{display:none}
+  /* QR menos brillante: blanco levemente lila */
+  .barra .qr{background:#efeaff !important;box-shadow:0 6px 20px -10px rgba(106,63,214,.5) !important}
+  .barra .et{color:rgba(255,255,255,.78) !important}
 </style></head><body>
 <div id="ov">
   <!-- fondo vivo: manchas de color de la paleta que se mueven y alternan + ondas lineales en las esquinas -->
@@ -79,13 +85,13 @@
   <!-- pantalla compartida -->
   <div class="marco abs" style="left:40px;top:196px;width:1430px;height:770px"><div class="in"></div></div>
   <!-- cámara -->
-  <div class="marco b abs" style="left:1500px;top:196px;width:380px;height:340px"><div class="in"></div></div>
+  <div class="marco b abs" style="left:1500px;top:196px;width:380px;height:446px"><div class="in"></div></div>
 
   <!-- dos rectángulos bajo la cámara: 1) nombre y puesto · 2) número y QR -->
-  <div class="marco abs" style="left:1500px;top:560px;width:380px;height:116px;animation-duration:12s"><div class="in barra">
+  <div class="marco quieta abs" style="left:1500px;top:666px;width:380px;height:116px"><div class="in barra">
     <div class="vista v1"><div class="av"><img src="assets/pierina-foto.png" alt=""/></div><div><div class="nom">Pierina Cefaratti</div><div class="rol">Team Leader Onboarding</div></div></div>
   </div></div>
-  <div class="marco abs" style="left:1500px;top:700px;width:380px;height:160px;animation-duration:6s;animation-direction:reverse"><div class="in barra">
+  <div class="marco quieta abs" style="left:1500px;top:806px;width:380px;height:160px"><div class="in barra">
     <div class="vista v2"><div class="qr"><img src="assets/qr-pierina.svg" alt="QR"/></div><div><div class="et">Contáctame</div><div class="tel">923 545 629</div></div></div>
   </div></div>
   <div id="pie" class="abs">THE FIRST AI FOR HR</div>

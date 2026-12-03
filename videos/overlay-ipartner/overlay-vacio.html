@@ -65,6 +65,13 @@
   .barra .tel{margin-top:9px;font:600 19px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
   .barra .qr{flex:none;width:108px;height:108px;padding:7px;box-sizing:border-box;border-radius:14px;background:#fff;box-shadow:0 8px 30px -8px rgba(106,63,214,.7)}
   .barra .qr img{display:block;width:100%;height:100%}
+  /* detalle tech sutil: retícula de puntos que se desvanece + un barrido de luz lento que la revela */
+  .grid{inset:0;background-image:radial-gradient(rgba(190,170,255,.16) 1.2px,transparent 1.6px);background-size:32px 32px;
+    -webkit-mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 30%,#000 100%);mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 30%,#000 100%)}
+  .grid.luz{background-image:radial-gradient(rgba(206,190,255,.55) 1.3px,transparent 1.8px);
+    -webkit-mask:linear-gradient(115deg,transparent 40%,#000 50%,transparent 60%) no-repeat;mask:linear-gradient(115deg,transparent 40%,#000 50%,transparent 60%) no-repeat;
+    -webkit-mask-size:300% 100%;mask-size:300% 100%;animation:barre 24s linear infinite}
+  @keyframes barre{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
 </style></head><body>
 <div id="ov">
   <!-- fondo vivo: manchas de color de la paleta que se mueven y alternan + ondas lineales en las esquinas -->
@@ -74,6 +81,7 @@
     <div class="mc" style="--c:#5a34c8;--x:85%;--y:90%;--d:12s"></div>
     <div class="mc" style="--c:#4a267f;--x:20%;--y:15%;--d:4s"></div>
   </div>
+  <div class="grid abs"></div><div class="grid luz abs"></div>
   <img id="logo" class="abs" src="assets/logo-ipartner.png" alt="ipartner"/>
 
   <!-- pantalla compartida -->

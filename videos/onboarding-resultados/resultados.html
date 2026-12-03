@@ -16,12 +16,12 @@ h1 span{background:linear-gradient(90deg,#c9b6ff,#8b5cf6);-webkit-background-cli
 .g h3{display:flex;align-items:center;gap:12px;font:800 20px/1 "IP Heavy",Inter;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);padding-bottom:16px;border-bottom:2px solid var(--c);margin-bottom:22px}
 .g h3 em{font-style:normal;color:var(--c)}
 .fila{display:grid;gap:24px;grid-auto-flow:column;grid-auto-columns:1fr}
-.card{height:440px;border-radius:26px;padding:30px 28px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#14102a),#120e24 60%);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 20px 60px -30px var(--c);display:flex;flex-direction:column}
+.card{height:490px;border-radius:26px;padding:30px 28px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#14102a),#120e24 60%);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 20px 60px -30px var(--c);display:flex;flex-direction:column}
 .cod{flex:none;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;background:var(--c);font:900 46px/1 "IP Heavy",Inter;color:#fff;box-shadow:0 10px 30px -8px var(--c)}
 .cod.s{font-size:38px}
 .t{margin-top:24px;font:800 30px/1.12 "IP Heavy",Inter}
 .d{margin-top:12px;font:400 21px/1.35 Inter;color:rgba(255,255,255,.75)}
-.niv{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.niv{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
 .n{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
 .n b{flex:none;width:54px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 35%,transparent);font:900 20px/1 "IP Heavy",Inter}
 .n span{flex:1;font:500 19px/1 Inter;white-space:nowrap}
@@ -29,7 +29,7 @@ h1 span{background:linear-gradient(90deg,#c9b6ff,#8b5cf6);-webkit-background-cli
 .m i{width:7px;border-radius:2px;background:rgba(255,255,255,.18)}
 .m i:nth-child(1){height:10px}.m i:nth-child(2){height:16px}.m i:nth-child(3){height:22px}
 .m.l1 i:nth-child(1),.m.l2 i:nth-child(-n+2),.m.l3 i{background:var(--c)}
-.ico{margin-top:auto;width:72px;height:72px;color:var(--c);opacity:.95}
+.top{display:flex;justify-content:space-between;align-items:center}.ico{width:60px;height:60px;color:var(--c);opacity:.95}
 .pie{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:22px;padding:20px 28px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .pie .k{font:800 18px/1 "IP Heavy",Inter;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase}
 .ej{display:flex;align-items:center;gap:12px;font:500 21px/1 ui-monospace,Menlo,monospace;color:rgba(255,255,255,.85)}
@@ -44,25 +44,22 @@ h1 span{background:linear-gradient(90deg,#c9b6ff,#8b5cf6);-webkit-background-cli
   <div class="grupos">
     <div class="g" style="--c:#22c58b"><h3><em>●</em> Aprobado</h3>
       <div class="fila">
-        <div class="card" style="--c:#22c58b"><div class="cod">1</div><div class="t">Sin observaciones</div><div class="d">El postulante cumple con todos los criterios esperados.</div>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg></div>
+        <div class="card" style="--c:#22c58b"><div class="top"><div class="cod">1</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg></div><div class="t">Sin observaciones</div><div class="d">El postulante cumple con todos los criterios esperados.</div></div>
       </div></div>
     <div class="g" style="--c:#f0a24a"><h3><em>●</em> Con observaciones · revisar</h3>
       <div class="fila">
-        <div class="card" style="--c:#8b5cf6"><div class="cod">2</div><div class="t">Observaciones preliminares</div>
+        <div class="card" style="--c:#8b5cf6"><div class="top"><div class="cod">2</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></div><div class="t">Observaciones preliminares</div>
           <div class="niv"><div class="n"><b>2A</b><span>Gravedad alta</span><div class="m l3"><i></i><i></i><i></i></div></div>
           <div class="n"><b>2B</b><span>Gravedad baja</span><div class="m l1"><i></i><i></i><i></i></div></div></div></div>
-        <div class="card" style="--c:#f08a24"><div class="cod">3</div><div class="t">Observaciones formalizadas</div>
+        <div class="card" style="--c:#f08a24"><div class="top"><div class="cod">3</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="13" width="3" height="5"/><rect x="10.5" y="9" width="3" height="9"/><rect x="16" y="5" width="3" height="13"/></svg></div><div class="t">Observaciones formalizadas</div>
           <div class="niv"><div class="n"><b>3A</b><span>Gravedad alta</span><div class="m l3"><i></i><i></i><i></i></div></div>
           <div class="n"><b>3M</b><span>Gravedad media</span><div class="m l2"><i></i><i></i><i></i></div></div>
           <div class="n"><b>3B</b><span>Gravedad baja</span><div class="m l1"><i></i><i></i><i></i></div></div></div></div>
       </div></div>
     <div class="g" style="--c:#7d8bb8"><h3><em>●</em> Casos especiales</h3>
       <div class="fila">
-        <div class="card" style="--c:#8e93a8"><div class="cod">H</div><div class="t">Solicitar descarte de homonimia</div><div class="d">Se requiere validación adicional.</div>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="8.5" r="2.6"/><path d="M16.5 13.6c2.5.2 4 1.8 4.5 4.4"/></svg></div>
-        <div class="card" style="--c:#3b6bff"><div class="cod s">PM</div><div class="t">Página en mantenimiento</div>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+        <div class="card" style="--c:#8e93a8"><div class="top"><div class="cod">H</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="8.5" r="2.6"/><path d="M16.5 13.6c2.5.2 4 1.8 4.5 4.4"/></svg></div><div class="t">Solicitar descarte de homonimia</div><div class="d">Se requiere validación adicional.</div></div>
+        <div class="card" style="--c:#3b6bff"><div class="top"><div class="cod s">PM</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><div class="t">Página en mantenimiento</div></div>
       </div></div>
   </div>
 

@@ -65,10 +65,10 @@
   .barra .tel{margin-top:9px;font:600 19px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
   .barra .qr{flex:none;width:108px;height:108px;padding:7px;box-sizing:border-box;border-radius:14px;background:#fff;box-shadow:0 8px 30px -8px rgba(106,63,214,.7)}
   .barra .qr img{display:block;width:100%;height:100%}
-  /* detalle tech sutil: retícula de puntos que se desvanece + un barrido de luz lento que la revela */
-  .grid{inset:0;background-image:radial-gradient(rgba(190,170,255,.16) 1.2px,transparent 1.6px);background-size:32px 32px;
+  /* detalle tech sutil: malla de líneas finas que se desvanece + un barrido de luz lento que la revela */
+  .grid{inset:0;background-image:linear-gradient(rgba(190,170,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(190,170,255,.09) 1px,transparent 1px);background-size:48px 48px;
     -webkit-mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 30%,#000 100%);mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 30%,#000 100%)}
-  .grid.luz{background-image:radial-gradient(rgba(206,190,255,.55) 1.3px,transparent 1.8px);
+  .grid.luz{background-image:linear-gradient(rgba(206,190,255,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(206,190,255,.32) 1px,transparent 1px);background-size:48px 48px;
     -webkit-mask:linear-gradient(115deg,transparent 40%,#000 50%,transparent 60%) no-repeat;mask:linear-gradient(115deg,transparent 40%,#000 50%,transparent 60%) no-repeat;
     -webkit-mask-size:300% 100%;mask-size:300% 100%;animation:barre 24s linear infinite}
   @keyframes barre{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
